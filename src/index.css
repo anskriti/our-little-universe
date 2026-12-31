@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff8ed;
+    color: #4a2c35;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #fff8ed;
+    color: #4a2c35;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Handmade paper grain texture */
+.paper-texture {
+  background-color: #fff8ed;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 232, 163, 0.36) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(248, 221, 225, 0.38) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 95%, rgba(243, 173, 117, 0.22) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.paper-card {
+  background-color: #fffcf5;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Notebook ruled lines for the diary letter */
+.ruled-paper {
+  background-image:
+    linear-gradient(to bottom, transparent 31px, rgba(217, 154, 167, 0.24) 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+/* Vintage Polaroid frame */
+.polaroid {
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf3e4 100%);
+  padding: 12px 12px 42px 12px;
+  border-radius: 3px;
+  box-shadow:
+    0 14px 28px -12px rgba(74, 44, 53, 0.25),
+    0 4px 10px -2px rgba(74, 44, 53, 0.1),
+    inset 0 0 0 1px rgba(201, 120, 93, 0.12);
+}
+
+/* Washi tape effect */
+.washi-tape {
+  background: rgba(255, 232, 163, 0.72);
+  box-shadow: 0 2px 6px rgba(113, 61, 75, 0.12);
+  backdrop-filter: blur(2px);
+  border-left: 1px dashed rgba(201, 120, 93, 0.25);
+  border-right: 1px dashed rgba(201, 120, 93, 0.25);
+}
+
+.washi-tape-rose {
+  background: rgba(248, 221, 225, 0.8);
+  box-shadow: 0 2px 6px rgba(113, 61, 75, 0.12);
+  border-left: 1px dashed rgba(113, 61, 75, 0.2);
+  border-right: 1px dashed rgba(113, 61, 75, 0.2);
+}
+
+.washi-tape-sage {
+  background: rgba(168, 181, 154, 0.62);
+  box-shadow: 0 2px 6px rgba(113, 61, 75, 0.12);
+  border-left: 1px dashed rgba(74, 44, 53, 0.18);
+  border-right: 1px dashed rgba(74, 44, 53, 0.18);
+}
+
+/* Sunlit bokeh shimmer */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -16px, 0) rotate(8deg); }
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.7; }
+  100% {
+    transform: translate3d(var(--drift-x, 70px), 108vh, 0) rotate(var(--drift-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-6%); }
+  50% { transform: translateX(6%); }
+  100% { transform: translateX(-6%); }
+}
+
+@keyframes waterShimmer {
+  0%, 100% { opacity: 0.45; transform: scaleX(1); }
+  50% { opacity: 0.82; transform: scaleX(1.06); }
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: driftDown var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+
+.animate-sparkle {
+  animation: sparklePulse var(--duration, 3.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-vinyl {
+  animation: spinSlow 6s linear infinite;
+}
+
+.animate-cloud-slow {
+  animation: cloudDrift 34s ease-in-out infinite;
+}
+
+.animate-cloud-slower {
+  animation: cloudDrift 46s ease-in-out infinite reverse;
+}
+
+.animate-water-shimmer {
+  animation: waterShimmer 5s ease-in-out infinite;
+}
+
+.animate-caret {
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff8ed;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 154, 167, 0.7);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 61, 75, 0.65);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-drift,
+  .animate-sparkle,
+  .animate-vinyl,
+  .animate-cloud-slow,
+  .animate-cloud-slower,
+  .animate-water-shimmer,
+  .animate-caret {
+    animation: none !important;
+  }
+}
